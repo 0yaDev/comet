@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 
 const bodySchema = z.object({
   name: z.string().min(1).max(100),
@@ -8,8 +8,33 @@ const bodySchema = z.object({
   stackTags: z.array(z.string()).optional(),
 });
 
-export async function GET() {
-  const supabase = await createClient();
+function authSupabase(token: string | null) {
+  const cookieStore = {
+    getAll() {
+      return token ? [{ name: "sb-access-token", value: token }] : [];
+    },
+    setAll(_cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
+      // no-op: only the incoming bearer token is read here.
+    },
+  };
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: cookieStore,
+    }
+  );
+}
+
+function bearerToken(req: NextRequest): string | null {
+  const auth = req.headers.get("authorization");
+  if (!auth) return null;
+  const match = auth.match(/^Bearer\s+(.+)$/i);
+  return match ? match[1] : null;
+}
+
+export async function GET(req: NextRequest) {
+  const supabase = authSupabase(bearerToken(req));
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -32,7 +57,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
+  const supabase = authSupabase(bearerToken(req));
   const {
     data: { user },
   } = await supabase.auth.getUser();

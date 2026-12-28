@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
-import { listBounties } from "@/lib/db";
+import { listPublicBounties } from "@/lib/public-bounties";
+import { httpsUrl } from "@/lib/safe-next";
 import {
   marketOdds,
   marketEvUsd,
   isOpen,
   daysLeft,
+  fieldIsKnown,
   DEFAULT_WINNERS,
 } from "@/lib/ev-engine";
+
+const CASH_ASSETS = new Set(["usd", "usdc", "stablecoin_other"]);
 
 type TrackRow = {
   bountyId: string;
@@ -33,11 +37,13 @@ type TrackRow = {
   deadline: string | null;
   eligibilityText: string | null;
   rawRulesText: string | null;
+  fieldKnown: boolean;
+  countsAsCash: boolean;
 };
 
 export async function GET() {
   const NOW = new Date();
-  const dbBounties = await listBounties();
+  const dbBounties = await listPublicBounties();
   const rows: TrackRow[] = [];
 
   for (const bounty of dbBounties) {
@@ -50,22 +56,26 @@ export async function GET() {
       };
 
       const isEstimated = bounty.submissions == null;
+      const asset = ((track.prize_asset ?? "usd") as string).toLowerCase();
+      const countsAsCash = CASH_ASSETS.has(asset);
+      const known = fieldIsKnown(input);
+      const prizeUsd = countsAsCash ? ((track.prize_usd_value ?? 0) as number) : 0;
 
       rows.push({
         bountyId: bounty.external_id,
         bountyTitle: bounty.title,
-        bountyUrl: bounty.url ?? "",
+        bountyUrl: httpsUrl(bounty.url),
         trackName: track.name,
         sponsor: track.sponsor ?? "",
         prizeAmount: (track.prize_amount ?? 0) as number,
         prizeAsset: (track.prize_asset ?? "usd") as string,
-        prizeUsd: (track.prize_usd_value ?? 0) as number,
+        prizeUsd,
         winners: track.winners_count ?? DEFAULT_WINNERS,
         participants: bounty.participants ?? null,
         submissions: bounty.submissions ?? null,
         estHours: (track.est_hours ?? 0) as number,
-        marketOdds: marketOdds(input),
-        marketEvUsd: marketEvUsd(input),
+        marketOdds: known ? marketOdds({ ...input, prizeUsd }) : 0,
+        marketEvUsd: known ? marketEvUsd({ ...input, prizeUsd }) : 0,
         isOpen: isOpen({
           deadline: bounty.deadline ? new Date(bounty.deadline) : null,
           now: NOW,
@@ -82,13 +92,18 @@ export async function GET() {
         deadline: bounty.deadline ?? null,
         eligibilityText: bounty.eligibility_text ?? null,
         rawRulesText: bounty.raw_rules_text ?? null,
+        fieldKnown: known,
+        countsAsCash,
       });
     }
   }
 
-  // Filter to open bounties, sort by market EV descending
+  // Filter to open bounties, sort by fieldKnown first then market EV descending
   const openRows = rows.filter((r) => r.isOpen);
-  openRows.sort((a, b) => b.marketEvUsd - a.marketEvUsd);
+  openRows.sort((a, b) => {
+    if (a.fieldKnown !== b.fieldKnown) return a.fieldKnown ? -1 : 1;
+    return b.marketEvUsd - a.marketEvUsd;
+  });
 
   return NextResponse.json({ rows: openRows, generatedAt: NOW.toISOString() });
 }

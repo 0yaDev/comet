@@ -122,6 +122,17 @@ create table if not exists blob_state (
 );
 
 -- ── Server-only tables ──
+create table if not exists analysis_receipts (
+  tx_hash text primary key,
+  status text not null default 'pending' check (status in ('pending', 'done')),
+  created_at timestamptz default now()
+);
+
+alter table analysis_receipts enable row level security;
+
+-- Server-only: no anon policies. Access via service_role (bypasses RLS).
+
+-- ── Server-only tables ──
 create table if not exists user_access (
   user_id uuid references auth.users(id) on delete cascade primary key,
   invited boolean default false,

@@ -2,15 +2,13 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { createClient as createBrowserClient } from "@supabase/supabase-js";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
+import { payForAnalysis } from "@/lib/pay-for-analysis";
 import { Comet } from "@/components/mascot/Comet";
 import { FAQChat } from "@/components/terminal/FAQChat";
 import { StellarConnect } from "@/components/wallet/StellarConnect";
 
-const supabase = createBrowserClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+const supabase = createBrowserSupabase();
 
 type BountyRow = {
   bountyId: string;
@@ -37,6 +35,8 @@ type BountyRow = {
   deadline: string | null;
   eligibilityText: string | null;
   rawRulesText: string | null;
+  fieldKnown: boolean;
+  countsAsCash: boolean;
 };
 
 export default function Home() {
@@ -52,6 +52,8 @@ export default function Home() {
   const [selectedProject, setSelectedProject] = useState<string>("");
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState<string | null>(null);
+  const [analyzeReady, setAnalyzeReady] = useState(false);
+  const [treasury, setTreasury] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +70,16 @@ export default function Home() {
       }
     }
     fetchBounties();
+    fetch("/api/analyze")
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        setAnalyzeReady(Boolean(data.ready));
+        setTreasury(typeof data.treasury === "string" ? data.treasury : null);
+      })
+      .catch(() => {
+        if (!cancelled) setAnalyzeReady(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -76,9 +88,18 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false;
     async function checkAuth() {
-      const {
-        data: { user: u },
-      } = await supabase.auth.getUser();
+      if (!supabase) {
+        if (!cancelled) setUser(null);
+        return;
+      }
+      let u: { id: string; email?: string } | null = null;
+      try {
+        const { data } = await supabase.auth.getUser();
+        u = data.user;
+      } catch {
+        if (!cancelled) setUser(null);
+        return;
+      }
       if (cancelled) return;
       if (u) {
         setUser({ id: u.id, email: u.email ?? undefined });
@@ -96,6 +117,7 @@ export default function Home() {
       }
     }
     checkAuth();
+    if (!supabase) return;
 
     const {
       data: { subscription },
@@ -146,20 +168,26 @@ export default function Home() {
   const handleAnalyze = useCallback(async () => {
     if (!claudeMd.trim() || !bountyId.trim()) return;
     setAnalyzing(true);
+    setResult(null);
     try {
+      if (!analyzeReady || !treasury) {
+        setResult("Analysis is off until a testnet treasury address and an Anthropic key are set.");
+        return;
+      }
+      const txHash = await payForAnalysis({ treasury, bountyId, claudeMd });
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ claudeMd, bountyId }),
+        body: JSON.stringify({ claudeMd, bountyId, txHash }),
       });
       const data = await res.json();
       setResult(JSON.stringify(data, null, 2));
     } catch (e) {
-      setResult("Error: " + String(e));
+      setResult(e instanceof Error ? e.message : "Analysis failed.");
     } finally {
       setAnalyzing(false);
     }
-  }, [claudeMd, bountyId]);
+  }, [claudeMd, bountyId, analyzeReady, treasury]);
 
   if (loading) {
     return (
@@ -195,7 +223,7 @@ export default function Home() {
               <span className="text-sm text-dim">{user.email}</span>
               <button
                 onClick={async () => {
-                  await supabase.auth.signOut();
+                  await supabase?.auth.signOut();
                   setUser(null);
                   setProjects([]);
                 }}
@@ -263,15 +291,23 @@ export default function Home() {
                       )}
                     </td>
                     <td className="py-3">{b.trackName}</td>
-                    <td className="py-3 right-aligned">${b.prizeUsd.toLocaleString()}</td>
                     <td className="py-3 right-aligned">
-                      {(b.marketOdds * 100).toFixed(1)}%
+                      {b.countsAsCash ? `$${b.prizeUsd.toLocaleString()}` : `${b.prizeAmount.toLocaleString()} ${b.prizeAsset.toUpperCase()}`}
+                    </td>
+                    <td className="py-3 right-aligned">
+                      {b.fieldKnown ? `${(b.marketOdds * 100).toFixed(1)}%` : "—"}
                     </td>
                     <td className="py-3 right-aligned font-bold">
-                      ${b.marketEvUsd.toLocaleString(undefined, {
-                        minimumFractionDigits: 0,
-                        maximumFractionDigits: 0,
-                      })} <span className="text-xs text-dim">est.</span>
+                      {b.fieldKnown && b.countsAsCash ? (
+                        <>
+                          ${b.marketEvUsd.toLocaleString(undefined, {
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 0,
+                          })} <span className="text-xs text-dim">est.</span>
+                        </>
+                      ) : (
+                        "—"
+                      )}
                     </td>
                     <td className="py-3 right-aligned">
                       {b.daysLeft == null ? "?" : b.daysLeft}
@@ -299,7 +335,7 @@ export default function Home() {
             </tbody>
           </table>
           <p className="mt-2 text-xs text-dim">
-            All EV and odds numbers are estimates. Prize counts only cash/stablecoin (USD, USDC, USDT).
+            All EV and odds numbers are estimates. Prize counts only cash/stablecoin (USD, USDC, USDT). Unknown fields stay unranked.
           </p>
         </div>
       </section>
@@ -333,11 +369,14 @@ export default function Home() {
           </div>
           <button
             onClick={handleAnalyze}
-            disabled={analyzing || !claudeMd.trim() || !bountyId.trim()}
+            disabled={analyzing || !analyzeReady || !claudeMd.trim() || !bountyId.trim()}
             className="bg-pop text-white font-bold px-6 py-2 rounded-full border-2 border-ink disabled:opacity-50"
           >
-            {analyzing ? "Analyzing…" : "Analyze"}
+            {analyzing ? "Waiting for Freighter…" : analyzeReady ? "Pay 5 testnet XLM and analyze" : "Analysis is off"}
           </button>
+          <p className="mt-3 text-xs text-dim max-w-xl">
+            One score costs 5 testnet XLM from Freighter to the demo treasury. Testnet coins are play money. Each payment can be used once.
+          </p>
           {user && (
             <div className="mt-3 flex items-center gap-2 flex-wrap">
               <select
@@ -428,7 +467,9 @@ export default function Home() {
                       Prize
                     </p>
                     <p className="text-sm">
-                      ${modalBounty.prizeAmount.toLocaleString()} {modalBounty.prizeAsset.toUpperCase()} ({modalBounty.prizeUsd.toLocaleString()} USD est.)
+                      {modalBounty.countsAsCash
+                        ? `$${modalBounty.prizeUsd.toLocaleString()}`
+                        : `${modalBounty.prizeAmount.toLocaleString()} {modalBounty.prizeAsset.toUpperCase()}`} ({modalBounty.prizeUsd.toLocaleString()} USD est.)
                     </p>
                   </div>
                   <div>

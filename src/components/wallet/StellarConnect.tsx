@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { isConnected, getAddress } from "@stellar/freighter-api";
+import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/freighter-api";
 import { Horizon, Networks } from "@stellar/stellar-sdk";
 
 const TESTNET_RPC = "https://soroban-testnet.stellar.org";
@@ -27,7 +27,13 @@ export function StellarConnect() {
         return;
       }
       setPublicKey(pk.address);
-      setStatus("Connected to Stellar Testnet");
+      const network = await getNetwork();
+      if (network.error) {
+        setStatus(`Connected to Stellar (network unknown)`);
+        return;
+      }
+      const isTestnet = network.networkPassphrase === Networks.TESTNET;
+      setStatus(`Connected to Stellar ${isTestnet ? "Testnet" : "Mainnet"}`);
     } catch (e) {
       setStatus(`Error: ${e instanceof Error ? e.message : String(e)}`);
     } finally {

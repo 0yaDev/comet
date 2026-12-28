@@ -29,6 +29,14 @@ export const SMOOTHING = 3;
 /** Paid places when the rules do not say. */
 export const DEFAULT_WINNERS = 1;
 
+/** True when the feed has a submission count or a non-zero participant count. */
+export function fieldIsKnown(
+  input: Pick<EvInput, "participants" | "submissions">,
+): boolean {
+  if (input.submissions != null) return true;
+  return (input.participants ?? 0) > 0;
+}
+
 export type EvInput = {
   /** Cash or stablecoin prize for this track, in USD. Pass 0 for credits, swag or tokens. */
   prizeUsd: number;
@@ -54,17 +62,19 @@ export function effectiveEntries(
   const submissions = input.submissions ?? null;
   const estimated = submissions === null;
   const base = submissions !== null ? submissions : participants * SUBMIT_RATE;
-  const entries = Math.max(base, 0) + SMOOTHING;
+  const entries = Math.max(base, 0) + (participants === 0 && submissions === null ? 0 : SMOOTHING);
   return { entries, estimated };
 }
 
 /** Chance that a typical entrant wins a paid place, between 0 and 1. No user data. */
 export function marketOdds(input: EvInput): number {
+  if (!fieldIsKnown(input)) return 0;
   const winners = input.winners ?? DEFAULT_WINNERS;
   const { entries } = effectiveEntries({
     participants: input.participants,
     submissions: input.submissions,
   });
+  if (entries === 0) return 0;
   return Math.min(1, winners / entries);
 }
 
@@ -76,11 +86,13 @@ export function marketEvUsd(input: EvInput): number {
 /** Your chance of winning a paid place, between 0 and 1. Uses the fit score. */
 export function pWin(input: EvInput): number | null {
   if (input.fitScore == null) return null;
+  if (!fieldIsKnown(input)) return null;
   const winners = input.winners ?? DEFAULT_WINNERS;
   const { entries } = effectiveEntries({
     participants: input.participants,
     submissions: input.submissions,
   });
+  if (entries === 0) return 0;
   return Math.min(1, (input.fitScore / 5) * (winners / entries));
 }
 

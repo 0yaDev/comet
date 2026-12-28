@@ -1,8 +1,21 @@
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient } from "@/lib/supabase/service";
 import bounties from "@/data/bounties.json";
 
+const SUPABASE_READ_ENABLED =
+  !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const SUPABASE_ENABLED =
   !!process.env.SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+function createReadClient() {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: { autoRefreshToken: false, persistSession: false },
+    }
+  );
+}
 
 export type DbBounty = {
   id: string;
@@ -104,7 +117,7 @@ function mapBountyToDbShape(b: RawBounty): DbBounty {
 
 /** List all hackathons with their tracks. Falls back to static JSON. */
 export async function listBounties(): Promise<DbBounty[]> {
-  if (!SUPABASE_ENABLED) {
+  if (!SUPABASE_READ_ENABLED) {
     return bounties.map((b) => ({
       id: b.external_id,
       source: b.source,
@@ -138,7 +151,7 @@ export async function listBounties(): Promise<DbBounty[]> {
     }));
   }
 
-  const supabase = createServiceClient();
+  const supabase = createReadClient();
   const { data: hackathons, error: hErr } = await supabase
     .from("hackathons")
     .select(
@@ -247,7 +260,7 @@ export async function upsertBounties(bounties: Array<{
     prize_amount: number;
     prize_asset: string;
     prize_usd_value: number;
-    winners_count: number | null;
+    n_prizes: number | null;
     est_hours: number | null;
     rubric_text: string | null;
   }>;
@@ -265,7 +278,6 @@ export async function upsertBounties(bounties: Array<{
     title: b.title,
     url: b.url,
     deadline: b.deadline,
-    prize_pool_usd: b.prize_pool_usd,
     participants: b.participants,
     submissions: b.submissions,
     tags: b.tags,
@@ -301,7 +313,7 @@ export async function upsertBounties(bounties: Array<{
     prize_amount: number;
     prize_asset: string;
     prize_usd_value: number;
-    winners_count: number | null;
+    n_prizes: number | null;
     est_hours: number | null;
     rubric_text: string | null;
   }> = [];
@@ -317,7 +329,7 @@ export async function upsertBounties(bounties: Array<{
         prize_amount: t.prize_amount,
         prize_asset: t.prize_asset,
         prize_usd_value: t.prize_usd_value,
-        winners_count: t.winners_count,
+        n_prizes: t.n_prizes,
         est_hours: t.est_hours,
         rubric_text: t.rubric_text,
       });

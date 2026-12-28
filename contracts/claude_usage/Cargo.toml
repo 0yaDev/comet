@@ -1,0 +1,10 @@
+[package]
+name = "claude_usage"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+soroban-sdk = { version = "20", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
