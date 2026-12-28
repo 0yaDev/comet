@@ -7,3 +7,5 @@ node_modules/
 .next/
 .cache/
 .vercel
+sql-payload.json
+supabase/.temp/
