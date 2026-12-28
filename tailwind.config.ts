@@ -13,7 +13,8 @@ module.exports = {
         pink: "#ff8fb8",
       },
       fontFamily: {
-        sans: ['"Trebuchet MS"', "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
         card: "20px",
