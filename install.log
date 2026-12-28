@@ -1,0 +1,17 @@
+﻿node.exe : npm warn ERESOLVE overriding peer dependency
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn ERESOL...peer dependency:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn While resolving: comet@0.1.0
+npm warn Found: typescript@6.0.3
+npm warn node_modules/typescript
+npm warn   typescript@"5.7.0" from the root project
+npm warn   3 more (eslint-config-next, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peerOptional typescript@">=3.3.1" from eslint-config-next@15.1.0
+npm warn node_modules/eslint-config-next
+npm warn   dev eslint-config-next@"15.1.0" from the root project

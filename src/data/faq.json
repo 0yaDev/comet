@@ -1,0 +1,50 @@
+[
+  {
+    "id": "what-is-comet",
+    "question": "What is Comet?",
+    "answer": "Comet is a Stellar bounty terminal. It scrapes live hackathons, ranks them by Expected Value (prize × odds), and helps you analyze your CLAUDE.md project fit against specific bounties.",
+    "keywords": ["what", "comet", "about", "purpose", "what is"]
+  },
+  {
+    "id": "how-to-use-bounty-feed",
+    "question": "How do I use the bounty feed?",
+    "answer": "Browse the table of open Stellar bounties sorted by estimated EV. Click a bounty title to open its official page. Use the dropdown to select a bounty for CLAUDE.md analysis.",
+    "keywords": ["bounty", "feed", "table", "browse", "open", "ev", "expected value"]
+  },
+  {
+    "id": "how-to-analyze-claude-md",
+    "question": "How do I analyze my CLAUDE.md?",
+    "answer": "Paste your CLAUDE.md into the textarea, select a bounty from the dropdown, and click Analyze. You'll get a fit score (0-5), reason, estimated AI credits, and build time. Requires Anthropic API credits.",
+    "keywords": ["claude", "md", "analyze", "fit", "score", "paste", "textarea"]
+  },
+  {
+    "id": "what-is-ev",
+    "question": "What is Expected Value (EV)?",
+    "answer": "EV = prize × odds of winning. Only cash and stablecoin prizes (USD, USDC, USDT) count. Credits, swag, and volatile tokens are shown but not counted in EV.",
+    "keywords": ["ev", "expected value", "prize", "odds", "usd", "usdc", "usdt", "cash", "stablecoin"]
+  },
+  {
+    "id": "how-to-save-project",
+    "question": "How do I save my project?",
+    "answer": "Sign in with Supabase, paste your CLAUDE.md, give your project a name, and click Save Project. Your project is stored privately under your user account.",
+    "keywords": ["save", "project", "sign in", "supabase", "account", "private"]
+  },
+  {
+    "id": "stellar-wallet",
+    "question": "How do I connect Stellar wallet?",
+    "answer": "Install the Freighter browser extension, then click Connect Freighter on the page. You can fund your testnet account with Friendbot after connecting.",
+    "keywords": ["stellar", "wallet", "freighter", "connect", "testnet", "friendbot", "extension"]
+  },
+  {
+    "id": "is-it-free",
+    "question": "Is Comet free to use?",
+    "answer": "The bounty feed and project saving are free. CLAUDE.md analysis uses Anthropic API credits, which require a paid balance at console.anthropic.com. FAQ chat is always free.",
+    "keywords": ["free", "cost", "price", "credits", "anthropic", "billing", "paid"]
+  },
+  {
+    "id": "hackathon-deadline",
+    "question": "When is the Stellar Hacks deadline?",
+    "answer": "Stellar Hacks: Full Orbit ends December 29, 2026. Finished events are hidden from the feed. Sort by 'Ending soon' to see urgent deadlines.",
+    "keywords": ["deadline", "stellar hacks", "december", "2026", "ending soon", "expired"]
+  }
+]
