@@ -29,8 +29,8 @@ describe.skipIf(!hasSupabase)("RLS cross-user isolation", () => {
     clientB = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!);
     clientPublic = createClient(SUPABASE_URL!, SUPABASE_ANON_KEY!);
 
-    await clientA.auth.signUp({ email: USER_A_EMAIL, password: USER_PASSWORD }).catch(() => {});
-    await clientB.auth.signUp({ email: USER_B_EMAIL, password: USER_PASSWORD }).catch(() => {});
+    await service.auth.admin.createUser({ email: USER_A_EMAIL, password: USER_PASSWORD, email_confirm: true }).catch(() => {});
+    await service.auth.admin.createUser({ email: USER_B_EMAIL, password: USER_PASSWORD, email_confirm: true }).catch(() => {});
 
     const { data: a } = await clientA.auth.signInWithPassword({
       email: USER_A_EMAIL,
