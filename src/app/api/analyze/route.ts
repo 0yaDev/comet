@@ -105,6 +105,9 @@ export async function POST(req: NextRequest) {
   if (claim === "busy") {
     return NextResponse.json({ error: "That payment is already in use." }, { status: 409 });
   }
+  if (claim === "unavailable") {
+    return NextResponse.json({ error: "Receipts are unavailable. Try again shortly." }, { status: 503 });
+  }
 
   const track = bounty.tracks?.[0];
   const prizeUsd = track?.prize_usd_value ?? 0;
