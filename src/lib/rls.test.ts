@@ -95,11 +95,14 @@ describe.skipIf(!hasSupabase)("RLS cross-user isolation", () => {
       .single();
     expect(insErr).toBeNull();
 
-    const { error } = await clientB
+    await clientB
       .from("projects")
       .update({ name: "hacked" })
       .eq("id", inserted!.id);
-    expect(error).not.toBeNull();
+
+    // Verify the row was NOT actually updated (RLS blocks silently)
+    const { data } = await clientA.from("projects").select("name").eq("id", inserted!.id).single();
+    expect(data?.name).toBe("A's project");
 
     await clientA.from("projects").delete().eq("id", inserted!.id);
   });
@@ -112,8 +115,11 @@ describe.skipIf(!hasSupabase)("RLS cross-user isolation", () => {
       .single();
     expect(insErr).toBeNull();
 
-    const { error } = await clientB.from("projects").delete().eq("id", inserted!.id);
-    expect(error).not.toBeNull();
+    await clientB.from("projects").delete().eq("id", inserted!.id);
+
+    // Verify the row still exists (RLS blocks silently)
+    const { data } = await clientA.from("projects").select("id").eq("id", inserted!.id).single();
+    expect(data).not.toBeNull();
 
     await clientA.from("projects").delete().eq("id", inserted!.id);
   });
@@ -181,7 +187,7 @@ describe.skipIf(!hasSupabase)("RLS cross-user isolation", () => {
   });
 
   it("user A cannot read user B's usage", async () => {
-    const { data: inserted, error: insErr } = await clientA
+    const { data: inserted, error: insErr } = await service
       .from("usage")
       .insert({ user_id: userAId, day: "2026-01-01", kind: "test", count: 1 })
       .select("id")
@@ -191,7 +197,7 @@ describe.skipIf(!hasSupabase)("RLS cross-user isolation", () => {
     const { data } = await clientB.from("usage").select("*").eq("id", inserted!.id);
     expect(data).toEqual([]);
 
-    await clientA.from("usage").delete().eq("id", inserted!.id);
+    await service.from("usage").delete().eq("id", inserted!.id);
   });
 
   it("user A cannot write to user_access", async () => {
