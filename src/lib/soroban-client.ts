@@ -11,7 +11,6 @@ import {
 import { Keypair } from "@stellar/stellar-sdk";
 
 const SOROBAN_RPC = "https://soroban-testnet.stellar.org";
-const HORIZON = "https://horizon-testnet.stellar.org";
 const CONTRACT_ID = process.env.NEXT_PUBLIC_CONTRACT_ID ?? "";
 const NETWORK_PASSPHRASE = Networks.TESTNET;
 

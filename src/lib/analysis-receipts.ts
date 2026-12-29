@@ -14,7 +14,7 @@ function getSupabase() {
 }
 
 function receiptId(txHash: string): string {
-  const digest = createHash("sha1").update(RECEIPT_NAMESPACE + txHash).digest();
+  const digest = createHash("sha256").update(RECEIPT_NAMESPACE + txHash).digest();
   digest[6] = (digest[6] & 0x0f) | 0x50;
   digest[8] = (digest[8] & 0x3f) | 0x80;
   const hex = digest.toString("hex");

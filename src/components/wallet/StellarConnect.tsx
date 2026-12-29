@@ -10,7 +10,6 @@ import {
 } from "@stellar/varial-sdk";
 import { Horizon, Networks, StrKey } from "@stellar/stellar-sdk";
 
-const TESTNET_RPC = "https://soroban-testnet.stellar.org";
 const FRIENDBOT = "https://friendbot.stellar.org";
 
 /**
