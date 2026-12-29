@@ -1,8 +1,8 @@
 # Comet — Stellar Bounty Terminal
 
-A terminal that scrapes Stellar hackathons, ranks them by Expected Value, and mutates any developer's CLAUDE.md into a Stellar-targeted spec with an AI credit/time estimate.
+A terminal that scrapes Stellar hackathons, ranks them by Expected Value, and analyzes any developer's CLAUDE.md against a bounty with an AI fit score, credit, and build-time estimate.
 
-**Hackathon:** Stellar Hacks: Full Orbit (DoraHacks) — $10,000 XLM pool, deadline Dec 29, 2026.
+**Hackathon:** Stellar Hacks: Full Orbit (DoraHacks) — $10,000 XLM pool, deadline Jan 1, 2027 (17:00 UTC).
 
 ## What it does
 
@@ -73,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Test
 ```bash
-npm test          # 17 unit tests (EV engine)
+npm test          # 34 unit tests
 npm run lint      # ESLint
 npx tsc --noEmit # TypeScript check
 npm run ingest    # Populate DB with bounty data
@@ -113,7 +113,7 @@ Functions:
 - `verify_usage(user, bounty_id, claude_md_hash)` — checks if receipt exists
 
 ## What's not finished
-- Live source adapters are limited to GitHub repos (SCF/DoraHacks adapters not yet written)
+- Ingest pipeline uses a live DoraHacks adapter (GitHub adapter retired)
 - Soroban contract not yet deployed to testnet
 - Soroban service account not configured (server-side signing requires `SOROBAN_SERVICE_SECRET_KEY`)
 - RLS cross-user tests are `test.todo` (not yet implemented)

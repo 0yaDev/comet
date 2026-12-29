@@ -1,15 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import Anthropic from "@anthropic-ai/sdk";
-import bounties from "@/data/bounties.json";
 import { analysisMemoBytes } from "@/lib/analysis-memo";
 import { parseFitScore } from "@/lib/fit-score";
 import { claimReceipt, completeReceipt, releaseReceipt } from "@/lib/analysis-receipts";
 import { analyzeReady, loadTestnetPayment, treasuryAddress } from "@/lib/horizon-testnet";
 import { paymentMatches } from "@/lib/verify-payment";
 import { sorobanClient } from "@/lib/soroban-client";
+import { listPublicBounties, type PublicBounty } from "@/lib/public-bounties";
+import staticBounties from "@/data/bounties.json";
 
 export const runtime = "nodejs";
+
+/**
+ * Resolve a bounty by external_id from the SAME source the feed uses
+ * (Supabase, falling back to static JSON). The old code only looked in
+ * static bounties.json, so any Supabase bounty (e.g. github-*) returned 404.
+ */
+async function resolveBounty(bountyId: string): Promise<PublicBounty | null> {
+  const byId = new Map<string, PublicBounty>();
+  for (const b of staticBounties as unknown as PublicBounty[]) byId.set(b.external_id, b);
+  try {
+    for (const b of await listPublicBounties()) byId.set(b.external_id, b);
+  } catch {
+    // fall back to static-only map
+  }
+  return byId.get(bountyId) ?? null;
+}
 
 const bodySchema = z.object({
   claudeMd: z.string().min(1).max(51200),
@@ -74,7 +91,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   }
 
-  const bounty = bounties.find((b) => b.external_id === parsed.data.bountyId);
+  const bounty = await resolveBounty(parsed.data.bountyId);
   if (!bounty) {
     return NextResponse.json({ error: "Bounty not found" }, { status: 404 });
   }

@@ -1,10 +1,10 @@
 # CLAUDE.md — Comet (Stellar Hacks: Full Orbit MVP)
 
 ## Mission
-Comet is a terminal that scrapes Stellar hackathons, ranks them by Expected Value, and mutates any developer's CLAUDE.md into a Stellar-targeted spec with an AI credit/time estimate.
+Comet is a terminal that scrapes Stellar hackathons, ranks them by Expected Value, and analyzes any developer's CLAUDE.md against a bounty with an AI fit score, credit, and build-time estimate.
 
 ## Hackathon
-Stellar Hacks: Full Orbit (DoraHacks) — $10,000 XLM, deadline Dec 29, 2026.
+Stellar Hacks: Full Orbit (DoraHacks) — $10,000 XLM, deadline Jan 1, 2027 (17:00 UTC).
 
 ## v1 Scope (build now)
 1. Scraper + helper → curated Stellar bounty feed

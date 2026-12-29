@@ -39,7 +39,7 @@
     "external_id": "stellar-hacks-full-orbit-2026",
     "title": "Stellar Hacks: Full Orbit",
     "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
-    "deadline": "2026-12-29T23:59:59Z",
+    "deadline": "2027-01-01T17:00:00.000Z",
     "prize_pool_usd": 10000,
     "participants": 0,
     "submissions": null,
@@ -56,7 +56,7 @@
     "student_only": false,
     "beginner_friendly": true,
     "ai_rules": "No restrictions stated.",
-    "last_verified_at": "2026-12-23T00:00:00Z",
+    "last_verified_at": "2026-12-29T13:00:00Z",
     "raw_rules_text": "Wide open hackathon. No required theme or tech. Build anything on Stellar. $10,000 XLM prize pool. Top 10 projects. Open-source repo with README and run instructions required.",
     "tracks": [
       {
