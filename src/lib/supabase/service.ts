@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
 export function createServiceClient() {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   return createClient(
-    process.env.SUPABASE_URL!,
+    url!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
     {
       auth: {

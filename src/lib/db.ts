@@ -5,7 +5,7 @@ import bounties from "@/data/bounties.json";
 const SUPABASE_READ_ENABLED =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const SUPABASE_ENABLED =
-  !!process.env.SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
+  !!(process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL) && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 function createReadClient() {
   return createSupabaseClient(
@@ -143,7 +143,7 @@ export async function listBounties(): Promise<DbBounty[]> {
     title: h.title,
     url: h.url,
     deadline: h.deadline,
-    prize_pool_usd: h.prize_pool_usd,
+    prize_pool_usd: h.prize_pool_usd ?? null,
     participants: h.participants,
     submissions: h.submissions,
     tags: (h.tags as string[]) ?? [],

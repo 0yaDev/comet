@@ -70,41 +70,5 @@
         "rubric_text": "Working product 30pts, Innovation 25pts, Market fit 25pts, Code quality 20pts. Ties go to higher Working product score."
       }
     ]
-  },
-  {
-    "source": "dorahacks",
-    "external_id": "dorahacks-2507",
-    "title": "Stellar Hacks: Full Orbit",
-    "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit",
-    "deadline": "2027-01-01T17:00:00.000Z",
-    "prize_pool_usd": 10000,
-    "participants": 2456,
-    "submissions": 1750,
-    "tags": [
-      "Stellar",
-      "Soroban",
-      "Blockchain",
-      "Rust",
-      "DeFi",
-      "Payments",
-      "Stablecoins",
-      "AI Agents",
-      "ZK"
-    ],
-    "min_age": null,
-    "student_only": false,
-    "beginner_friendly": true,
-    "tracks": [
-      {
-        "name": "Overall",
-        "sponsor": "Stellar Development Foundation",
-        "prize_amount": 10000,
-        "prize_asset": "USD",
-        "prize_usd_value": 10000,
-        "winners_count": 1,
-        "est_hours": 40,
-        "rubric_text": ""
-      }
-    ]
   }
 ]

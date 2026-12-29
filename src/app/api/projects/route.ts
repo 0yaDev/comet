@@ -8,7 +8,8 @@ const bodySchema = z.object({
   stackTags: z.array(z.string()).optional(),
 });
 
-function authSupabase(token: string | null) {
+function authSupabase(token: string | null): ReturnType<typeof createServerClient> | null {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return null;
   const cookieStore = {
     getAll() {
       return token ? [{ name: "sb-access-token", value: token }] : [];
@@ -35,6 +36,7 @@ function bearerToken(req: NextRequest): string | null {
 
 export async function GET(req: NextRequest) {
   const supabase = authSupabase(bearerToken(req));
+  if (!supabase) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -58,6 +60,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const supabase = authSupabase(bearerToken(req));
+  if (!supabase) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   const {
     data: { user },
   } = await supabase.auth.getUser();
