@@ -5,3 +5,5 @@ create table if not exists analysis_receipts (
 );
 
 alter table analysis_receipts enable row level security;
+
+grant select, insert, update, delete on public.analysis_receipts to service_role;

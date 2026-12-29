@@ -21,8 +21,11 @@ function receiptId(txHash: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-function isMissingTable(error: { code?: string; message?: string } | null): boolean {
-  return error?.code === "PGRST205" || /schema cache/i.test(error?.message ?? "");
+function isReceiptsUnavailable(error: { code?: string; message?: string } | null): boolean {
+  if (error?.code === "PGRST205" || /schema cache/i.test(error?.message ?? "")) return true;
+  const code = error?.code ?? "";
+  const message = error?.message ?? "";
+  return code === "42501" || /permission denied/i.test(message) || /grant/i.test(message);
 }
 
 function isDuplicate(error: { code?: string; message?: string } | null): boolean {
@@ -39,7 +42,7 @@ export async function claimReceipt(hash: string): Promise<ClaimResult> {
 
   if (!error) return "claimed";
 
-  if (isMissingTable(error)) {
+  if (isReceiptsUnavailable(error)) {
     const { error: fallbackError } = await supabase.from("mutations").insert({
       id: receiptId(hash),
       original_md: hash,
@@ -73,7 +76,7 @@ export async function completeReceipt(hash: string): Promise<void> {
 
   if (!error) return;
 
-  if (isMissingTable(error)) {
+  if (isReceiptsUnavailable(error)) {
     await supabase
       .from("mutations")
       .update({ mutated_md: "comet-analysis-receipt-done" })
@@ -97,7 +100,7 @@ export async function releaseReceipt(hash: string): Promise<void> {
 
     if (!error) return;
 
-    if (isMissingTable(error)) {
+    if (isReceiptsUnavailable(error)) {
       await supabase.from("mutations").delete().eq("id", receiptId(hash));
     }
   } catch {
