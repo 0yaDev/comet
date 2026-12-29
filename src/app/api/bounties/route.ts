@@ -98,8 +98,14 @@ export async function GET() {
     }
   }
 
-  // Filter to open bounties, sort by fieldKnown first then market EV descending
-  const openRows = rows.filter((r) => r.isOpen);
+  // Filter to open bounties with a real future deadline.
+  // A null or past deadline means the event is not a valid, enterable bounty.
+  const openRows = rows.filter(
+    (r) =>
+      r.isOpen &&
+      r.deadline != null &&
+      new Date(r.deadline).getTime() > NOW.getTime(),
+  );
   openRows.sort((a, b) => {
     if (a.fieldKnown !== b.fieldKnown) return a.fieldKnown ? -1 : 1;
     return b.marketEvUsd - a.marketEvUsd;

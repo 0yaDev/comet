@@ -1,0 +1,38 @@
+name: Daily Stellar bounty ingest
+
+# 24-hour scraper: refreshes the Stellar/Soroban hackathon feed once per day
+# so the Comet board shows current, open bounties (not past/$0 junk).
+on:
+  schedule:
+    # Run every day at 02:00 UTC
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run daily ingest (DoraHacks Stellar feed)
+        run: npm run ingest
+        env:
+          # Supabase is optional; ingest falls back to writing src/data/bounties.json
+          # when SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

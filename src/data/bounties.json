@@ -1,137 +1,5 @@
 [
   {
-    "source": "github",
-    "external_id": "github-1299626121",
-    "title": "echomirror-sdk",
-    "url": "https://github.com/Echo-Mirror-Butler/echomirror-sdk",
-    "deadline": null,
-    "prize_pool_usd": 0,
-    "participants": 2,
-    "submissions": null,
-    "tags": [
-      "stellar",
-      "github",
-      "open-source"
-    ],
-    "eligibility_text": "Open-source repository. Check README for contribution guidelines.",
-    "min_age": null,
-    "student_only": false,
-    "beginner_friendly": true,
-    "ai_rules": "No restrictions stated.",
-    "raw_rules_text": "The EchoMirror SDK — embed mood intelligence, Stellar payments, and social wellness into any app",
-    "tracks": [
-      {
-        "name": "Overall",
-        "sponsor": "Echo-Mirror-Butler",
-        "prize_amount": 0,
-        "prize_asset": "usd",
-        "prize_usd_value": 0,
-        "winners_count": 1,
-        "est_hours": 20,
-        "rubric_text": "Code quality, documentation, community engagement."
-      }
-    ]
-  },
-  {
-    "source": "github",
-    "external_id": "github-16415731",
-    "title": "Hackathon_StaticAssetsCache",
-    "url": "https://github.com/magento-hackathon/Hackathon_StaticAssetsCache",
-    "deadline": null,
-    "prize_pool_usd": 0,
-    "participants": 11,
-    "submissions": null,
-    "tags": [
-      "stellar",
-      "github",
-      "open-source"
-    ],
-    "eligibility_text": "Open-source repository. Check README for contribution guidelines.",
-    "min_age": null,
-    "student_only": false,
-    "beginner_friendly": true,
-    "ai_rules": "No restrictions stated.",
-    "raw_rules_text": "Static assets, browser caches, HTTP headers which are an utter mess, CDNs and changing designs on websites... it all adds up to create an utter mess for anyone trying to deploy major changes to UI components of a website.\n\nCLS has built a customization which we include on all of our builds to version the combined CSS/JS assets used on a site (unfortunately it's not isolated and wouldn't make a good base for this). This has proved to be a major help. No waiting on a CDN to purge itself and no wondering how many clients are still seeing an old CSS file which may no longer match the current DOM structure.\n\nExtending this to reach all assets would be a stellar addition to core and benefit all merchants. Even something as simple as a timestamp stored in a cache record and then included URLs spit out to browsers would be an improvement. The trick is figuring out what method to use which works across all asset types, is compatible with origin CDN setups and is also reliable.",
-    "tracks": [
-      {
-        "name": "Overall",
-        "sponsor": "magento-hackathon",
-        "prize_amount": 0,
-        "prize_asset": "usd",
-        "prize_usd_value": 0,
-        "winners_count": 1,
-        "est_hours": 20,
-        "rubric_text": "Code quality, documentation, community engagement."
-      }
-    ]
-  },
-  {
-    "source": "github",
-    "external_id": "github-238038927",
-    "title": "hackathon-get-started",
-    "url": "https://github.com/stellar/hackathon-get-started",
-    "deadline": null,
-    "prize_pool_usd": 0,
-    "participants": 12,
-    "submissions": null,
-    "tags": [
-      "stellar",
-      "github",
-      "open-source"
-    ],
-    "eligibility_text": "Open-source repository. Check README for contribution guidelines.",
-    "min_age": null,
-    "student_only": false,
-    "beginner_friendly": true,
-    "ai_rules": "No restrictions stated.",
-    "raw_rules_text": "💻 All the resources you'll need to begin your Stellar project. ",
-    "tracks": [
-      {
-        "name": "Overall",
-        "sponsor": "stellar",
-        "prize_amount": 0,
-        "prize_asset": "usd",
-        "prize_usd_value": 0,
-        "winners_count": 1,
-        "est_hours": 20,
-        "rubric_text": "Code quality, documentation, community engagement."
-      }
-    ]
-  },
-  {
-    "source": "github",
-    "external_id": "github-1087052519",
-    "title": "no-loss-lottery",
-    "url": "https://github.com/Teolhyn/no-loss-lottery",
-    "deadline": null,
-    "prize_pool_usd": 0,
-    "participants": 6,
-    "submissions": null,
-    "tags": [
-      "stellar",
-      "github",
-      "open-source"
-    ],
-    "eligibility_text": "Open-source repository. Check README for contribution guidelines.",
-    "min_age": null,
-    "student_only": false,
-    "beginner_friendly": true,
-    "ai_rules": "No restrictions stated.",
-    "raw_rules_text": "No loss lottery built on Stellar blockchain using Stellar Scaffold as a framework and the Blend DeFi protocol for the prize farming. This project was built for the Stellar Scaffold Hackathon.",
-    "tracks": [
-      {
-        "name": "Overall",
-        "sponsor": "Teolhyn",
-        "prize_amount": 0,
-        "prize_asset": "usd",
-        "prize_usd_value": 0,
-        "winners_count": 1,
-        "est_hours": 20,
-        "rubric_text": "Code quality, documentation, community engagement."
-      }
-    ]
-  },
-  {
     "source": "manual",
     "external_id": "scf-round-2026-q4",
     "title": "Stellar Community Fund (SCF) Round",
@@ -151,7 +19,7 @@
     "student_only": false,
     "beginner_friendly": false,
     "ai_rules": "No restrictions stated.",
-    "last_verified_at": "2026-12-23T00:00:00Z",
+    "last_verified_at": "2026-12-29T00:00:00Z",
     "raw_rules_text": "SCF provides grants for Stellar ecosystem projects. Submit a project proposal with milestones. Funding up to $50,000.",
     "tracks": [
       {
@@ -204,35 +72,38 @@
     ]
   },
   {
-    "source": "github",
-    "external_id": "github-698146428",
-    "title": "stellar-vision",
-    "url": "https://github.com/arcVaishali/stellar-vision",
-    "deadline": null,
-    "prize_pool_usd": 0,
-    "participants": 6,
-    "submissions": null,
+    "source": "dorahacks",
+    "external_id": "dorahacks-2507",
+    "title": "Stellar Hacks: Full Orbit",
+    "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit",
+    "deadline": "2027-01-01T17:00:00.000Z",
+    "prize_pool_usd": 10000,
+    "participants": 2456,
+    "submissions": 1750,
     "tags": [
-      "stellar",
-      "github",
-      "open-source"
+      "Stellar",
+      "Soroban",
+      "Blockchain",
+      "Rust",
+      "DeFi",
+      "Payments",
+      "Stablecoins",
+      "AI Agents",
+      "ZK"
     ],
-    "eligibility_text": "Open-source repository. Check README for contribution guidelines.",
     "min_age": null,
     "student_only": false,
     "beginner_friendly": true,
-    "ai_rules": "No restrictions stated.",
-    "raw_rules_text": "This is a disaster relief and rescue aid. It aims to reduce the issue of fragmented response by various organizations during the times of natural calamity. IMPACT HACKS'23 First Runner up",
     "tracks": [
       {
         "name": "Overall",
-        "sponsor": "arcVaishali",
-        "prize_amount": 0,
-        "prize_asset": "usd",
-        "prize_usd_value": 0,
+        "sponsor": "Stellar Development Foundation",
+        "prize_amount": 10000,
+        "prize_asset": "USD",
+        "prize_usd_value": 10000,
         "winners_count": 1,
-        "est_hours": 20,
-        "rubric_text": "Code quality, documentation, community engagement."
+        "est_hours": 40,
+        "rubric_text": ""
       }
     ]
   }

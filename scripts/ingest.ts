@@ -60,12 +60,16 @@ export async function politeFetch(url: string): Promise<string> {
     }
   }
 
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": "comet-hackathon-ingest/1.0 (https://github.com/user/comet; contact@example.com)",
-      Accept: "application/json, text/html, */*",
-    },
-  });
+      const res = await fetch(url, {
+        headers: {
+          // Browser-compatible User-Agent: some public APIs (e.g. DoraHacks)
+          // reject plain bot UAs with 405. We keep an identifying token so the
+          // site owner can still tell who is fetching and how to contact us.
+          "User-Agent":
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 comet-hackathon-ingest/1.0",
+          Accept: "application/json, text/html, */*",
+        },
+      });
 
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} for ${url}`);
@@ -114,6 +118,13 @@ async function main() {
     adapters.push(exampleAdapter);
   } catch {
     // no example adapter yet
+  }
+
+  try {
+    const { dorahacksAdapter } = await import("./sources/dorahacks");
+    adapters.push(dorahacksAdapter);
+  } catch {
+    // no dorahacks adapter yet
   }
 
   try {

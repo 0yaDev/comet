@@ -1,10 +1,17 @@
 /**
- * GitHub source adapter — searches for Stellar hackathon/bounty repos.
+ * GitHub source adapter — RETIRED.
  *
- * Per CLAUDE.md rules:
- * - Prefer official APIs (GitHub API is public, permitted)
- * - Polite fetch handled by ingest.ts (1 req/2s per host, 20hr cache)
- * - Validate with zod; log and skip bad rows; never crash ingest run
+ * This adapter previously searched GitHub repositories for "stellar hackathon",
+ * which returned random open-source repos (many old, most with $0 prize and no
+ * deadline) rather than real hackathons. GitHub repo search is not a hackathon
+ * source and does not satisfy the project's data rules:
+ *
+ *   - Prefer official hackathon/bounty sources (DoraHacks, SCF, etc.)
+ *   - Always show an official source link users can apply on
+ *   - Focus: crypto, AI, web3 primary sources
+ *
+ * It is kept as a file only so imports in ingest.ts do not break; it returns
+ * an empty list. Real ingestion now comes from scripts/sources/dorahacks.ts.
  */
 
 import { politeFetch } from "../ingest";
@@ -39,53 +46,8 @@ export const githubStellarAdapter = {
       rubric_text?: string;
     }>;
   }>> {
-    try {
-      const url = "https://api.github.com/search/repositories?q=stellar+hackathon&sort=stars&per_page=5";
-      const raw = await politeFetch(url);
-      const data = JSON.parse(raw);
-
-      if (!data.items || !Array.isArray(data.items)) {
-        return [];
-      }
-
-      const results = [];
-      for (const repo of data.items) {
-        const bounty = {
-          source: "github",
-          external_id: `github-${repo.id}`,
-          title: repo.name || repo.full_name,
-          url: repo.html_url,
-          deadline: null,
-          prize_pool_usd: 0,
-          participants: repo.stargazers_count ?? 0,
-          submissions: null,
-          tags: ["stellar", "github", "open-source"],
-          eligibility_text: "Open-source repository. Check README for contribution guidelines.",
-          min_age: null,
-          student_only: false,
-          beginner_friendly: true,
-          ai_rules: "No restrictions stated.",
-          raw_rules_text: repo.description ?? "No description available.",
-          tracks: [
-            {
-              name: "Overall",
-              sponsor: repo.owner?.login ?? "Community",
-              prize_amount: 0,
-              prize_asset: "usd",
-              prize_usd_value: 0,
-              winners_count: 1,
-              est_hours: 20,
-              rubric_text: "Code quality, documentation, community engagement.",
-            },
-          ],
-        };
-        results.push(bounty);
-      }
-
-      return results;
-    } catch (e) {
-      console.warn("[github-stellar] fetch failed:", e instanceof Error ? e.message : String(e));
-      return [];
-    }
+    // Intentionally empty: GitHub repository search is not a hackathon source.
+    // Do not reinstate without a verified primary Stellar hackathon feed.
+    return [];
   },
 };
