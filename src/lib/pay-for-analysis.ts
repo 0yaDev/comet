@@ -7,7 +7,7 @@ import {
   StrKey,
   TransactionBuilder,
 } from "@stellar/stellar-sdk";
-import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/freighter-api";
+import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/varial-sdk";
 import { ANALYSIS_FEE_XLM, analysisMemoBytes } from "@/lib/analysis-memo";
 
 const HORIZON = "https://horizon-testnet.stellar.org";
@@ -23,15 +23,15 @@ export async function payForAnalysis(args: {
   }
   const connected = await isConnected();
   if (!connected.isConnected) {
-    throw new Error("Install Freighter, then connect it on Testnet.");
+    throw new Error("Install Varial, then connect it on Testnet.");
   }
   const network = await getNetwork();
   if (network.error || network.networkPassphrase !== Networks.TESTNET) {
-    throw new Error("Switch Freighter to Testnet.");
+    throw new Error("Switch Varial to Testnet.");
   }
   const address = await getAddress();
   if (address.error || !StrKey.isValidEd25519PublicKey(address.address)) {
-    throw new Error("Freighter did not return a usable address.");
+    throw new Error("Varial did not return a usable address.");
   }
 
   const server = new Horizon.Server(HORIZON);
@@ -57,7 +57,7 @@ export async function payForAnalysis(args: {
     address: address.address,
   });
   if (signed.error || !signed.signedTxXdr) {
-    throw new Error("Freighter did not sign the payment.");
+    throw new Error("Varial did not sign the payment.");
   }
   const signedTx = TransactionBuilder.fromXDR(signed.signedTxXdr, Networks.TESTNET);
   const result = await server.submitTransaction(signedTx);

@@ -209,7 +209,7 @@ export default function Home() {
     setAnalyzing(true);
     setAnalysisData(null);
     setErrorMsg(null);
-    setSpeech("Waiting for Freighter signature on Stellar Testnet…");
+    setSpeech("Waiting for Varial signature on Stellar Testnet…");
     try {
       if (!analyzeReady || !treasury) {
         setErrorMsg("Analysis is off until a testnet treasury address and an Anthropic key are set.");
@@ -682,7 +682,7 @@ export default function Home() {
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] text-dim">
-                Paid via Freighter on Stellar Testnet. Single-use receipt.
+                Paid via Varial on Stellar Testnet. Single-use receipt.
               </span>
               <button
                 onClick={handleAnalyze}
@@ -690,7 +690,7 @@ export default function Home() {
                 className="px-5 py-2 rounded-full border-2 border-pop bg-pop text-white text-xs font-bold disabled:opacity-50"
               >
                 {analyzing
-                  ? "Waiting for Freighter…"
+                  ? "Waiting for Varial…"
                   : analyzeReady
                     ? "Pay 5 Testnet XLM & Score"
                     : "Analysis is off"}

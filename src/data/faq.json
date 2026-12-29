@@ -32,8 +32,8 @@
   {
     "id": "stellar-wallet",
     "question": "How do I connect Stellar wallet?",
-    "answer": "Install the Freighter browser extension, then click Connect Freighter on the page. You can fund your testnet account with Friendbot after connecting.",
-    "keywords": ["stellar", "wallet", "freighter", "connect", "testnet", "friendbot", "extension"]
+    "answer": "Install the Varial browser extension, then click Connect Varial on the page. You can fund your testnet account with Friendbot after connecting.",
+    "keywords": ["stellar", "wallet", "varial", "connect", "testnet", "friendbot", "extension"]
   },
   {
     "id": "is-it-free",

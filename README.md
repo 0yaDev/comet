@@ -8,7 +8,7 @@ A terminal that scrapes Stellar hackathons, ranks them by Expected Value, and mu
 
 1. **Bounty feed** — ranks Stellar hackathons/bounties by Expected Value (prize × odds). Only cash/stablecoin prizes count in EV. Credits, swag, volatile tokens are shown but not counted.
 2. **CLAUDE.md analysis** — paste your CLAUDE.md → get an AI fit score (0-5) against a specific bounty, plus an estimate of AI credits and build time. Requires a 5 testnet XLM payment.
-3. **Stellar wallet** — connect Freighter (testnet) to pay for analysis. Each payment is verified on-chain via Horizon.
+3. **Stellar wallet** — connect Varial (testnet) to pay for analysis. Each payment is verified on-chain via Horizon.
 4. **Soroban contract** — records every analysis on-chain with an immutable timestamp and a "first analyzer" badge per bounty.
 
 ## Who it's for
@@ -18,7 +18,7 @@ Solo founders and builders with a business/admin background who are learning to 
 ## Tech stack
 
 - **Frontend:** Next.js 15 (App Router), TypeScript, Tailwind CSS
-- **Stellar:** `@stellar/freighter-api`, `@stellar/stellar-sdk` (testnet), Soroban smart contract
+- **Stellar:** `@stellar/varial-sdk`, `@stellar/stellar-sdk` (testnet), Soroban smart contract
 - **AI / Backend:** Next.js Route Handlers + Anthropic SDK (Claude Haiku for fit scoring)
 - **Data:** Supabase (Postgres + RLS) with fallback to static JSON
 - **Ingest:** `fetch` + zod validation; `npm run ingest` populates the DB
@@ -28,7 +28,7 @@ Solo founders and builders with a business/admin background who are learning to 
 ### Prerequisites
 - Node.js 18+
 - npm
-- Freighter browser extension (for testnet payments)
+- Varial browser extension (for testnet payments)
 
 ### Setup
 ```bash
@@ -50,7 +50,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 # Stellar testnet (required for analysis)
-NEXT_PUBLIC_TREASURY_ADDRESS=G...     # Freighter testnet address to receive 5 XLM
+NEXT_PUBLIC_TREASURY_ADDRESS=G...     # Varial testnet address to receive 5 XLM
 NEXT_PUBLIC_CONTRACT_ID=C...           # Soroban contract ID (after deployment)
 SOROBAN_SERVICE_SECRET_KEY=S...        # Optional: server-side Soroban signing key
 ```
@@ -84,10 +84,10 @@ npm run ingest    # Populate DB with bounty data
 - Cash-only EV: XLM, credits, and volatile tokens are shown but not counted in EV
 - Unknown fields (no participants/submissions) are unranked, not treated as sure wins
 - CLAUDE.md analysis (fit score 0-5 + reason + AI credit estimate + build time estimate)
-- Payment gate: 5 testnet XLM via Freighter required before analysis
+- Payment gate: 5 testnet XLM via Varial required before analysis
 - Payment verification: transaction verified on Horizon before Anthropic call
 - Receipt tracking: prevents payment replay
-- Stellar wallet connect (Freighter, testnet) + Friendbot funding + network detection
+- Stellar wallet connect (Varial, testnet) + Friendbot funding + network detection
 - Supabase auth (email/password) + project saving
 - Ingest pipeline with live GitHub source adapter
 - Soroban contract: immutable timestamp + first-analyzer badge per bounty

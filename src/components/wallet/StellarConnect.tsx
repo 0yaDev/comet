@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/freighter-api";
+import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/varial-sdk";
 import { Horizon, Networks } from "@stellar/stellar-sdk";
 
 const TESTNET_RPC = "https://soroban-testnet.stellar.org";
@@ -18,7 +18,7 @@ export function StellarConnect() {
     try {
       const connected = await isConnected();
       if (!connected.isConnected) {
-        setStatus("Freighter not found. Install the Freighter extension.");
+        setStatus("Varial not found. Install the Varial extension.");
         return;
       }
       const pk = await getAddress();
@@ -64,7 +64,7 @@ export function StellarConnect() {
     <div className="bg-card border-2 border-ink rounded-card p-4 shadow-card">
       <h2 className="text-lg font-bold mb-2">Stellar Wallet (Testnet)</h2>
       <p className="text-sm text-dim mb-3">
-        Connect Freighter to interact with Stellar. Email sign-in also available via Supabase.
+        Connect Varial to interact with Stellar. Email sign-in also available via Supabase.
       </p>
 
       {!publicKey ? (
@@ -73,7 +73,7 @@ export function StellarConnect() {
           disabled={loading}
           className="bg-pop text-white font-bold px-4 py-2 rounded-full border-2 border-ink disabled:opacity-50 text-sm"
         >
-          {loading ? "Connecting..." : "Connect Freighter"}
+          {loading ? "Connecting..." : "Connect Varial"}
         </button>
       ) : (
         <div className="space-y-2">
