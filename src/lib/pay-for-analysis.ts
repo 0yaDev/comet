@@ -15,8 +15,7 @@ import {
   signTransaction,
 } from "@stellar/varial-sdk";
 import { ANALYSIS_FEE_XLM, analysisMemoBytes } from "@/lib/analysis-memo";
-
-const HORIZON = "https://horizon-testnet.stellar.org";
+import { HORIZON } from "@/lib/horizon-testnet";
 
 /**
  * Return a usable testnet account address from Varial.

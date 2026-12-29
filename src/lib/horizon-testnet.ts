@@ -1,7 +1,7 @@
 import { StrKey } from "@stellar/stellar-sdk";
 import type { HorizonOp, HorizonTx } from "@/lib/verify-payment";
 
-const HORIZON = "https://horizon-testnet.stellar.org";
+export const HORIZON = "https://horizon-testnet.stellar.org";
 
 export function treasuryAddress(): string | null {
   const value = process.env.NEXT_PUBLIC_TREASURY_ADDRESS?.trim() ?? "";

@@ -3,7 +3,9 @@ import path from "path";
 
 export default defineConfig({
   test: {
-    globals: false,
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./vitest.setup.ts"],
   },
   resolve: {
     alias: {
