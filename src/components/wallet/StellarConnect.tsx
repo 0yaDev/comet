@@ -1,11 +1,34 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { getAddress, getNetwork, isConnected, signTransaction } from "@stellar/varial-sdk";
-import { Horizon, Networks } from "@stellar/stellar-sdk";
+import {
+  getAddress,
+  getNetwork,
+  isConnected,
+  requestAccess,
+  signTransaction,
+} from "@stellar/varial-sdk";
+import { Horizon, Networks, StrKey } from "@stellar/stellar-sdk";
 
 const TESTNET_RPC = "https://soroban-testnet.stellar.org";
 const FRIENDBOT = "https://friendbot.stellar.org";
+
+/**
+ * Get a usable public key from Varial. `requestAccess()` approves this site in
+ * the wallet (unlocks the extension for the domain) and returns the key; plain
+ * `getAddress()` can return an empty key when the site isn't approved yet.
+ */
+async function getUsableAddress(): Promise<string | null> {
+  const access = await requestAccess();
+  if (!access.error && StrKey.isValidEd25519PublicKey(access.address)) {
+    return access.address;
+  }
+  const address = await getAddress();
+  if (address.error || !StrKey.isValidEd25519PublicKey(address.address)) {
+    return null;
+  }
+  return address.address;
+}
 
 export function StellarConnect() {
   const [publicKey, setPublicKey] = useState<string | null>(null);
@@ -21,12 +44,12 @@ export function StellarConnect() {
         setStatus("Varial not found. Install the Varial extension.");
         return;
       }
-      const pk = await getAddress();
-      if (pk.error) {
-        setStatus(`Error: ${pk.error}`);
+      const pk = await getUsableAddress();
+      if (!pk) {
+        setStatus("Could not get a usable address from Varial. Unlock Varial, select an account, and approve this site on Testnet.");
         return;
       }
-      setPublicKey(pk.address);
+      setPublicKey(pk);
       const network = await getNetwork();
       if (network.error) {
         setStatus(`Connected to Stellar (network unknown)`);
