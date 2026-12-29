@@ -73,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Test
 ```bash
-npm test          # 34 unit tests
+npm test          # 66 unit tests
 npm run lint      # ESLint
 npx tsc --noEmit # TypeScript check
 npm run ingest    # Populate DB with bounty data
@@ -89,7 +89,7 @@ npm run ingest    # Populate DB with bounty data
 - Receipt tracking: prevents payment replay
 - Stellar wallet connect (Varial, testnet) + Friendbot funding + network detection
 - Supabase auth (email/password) + project saving
-- Ingest pipeline with live GitHub source adapter
+- Ingest pipeline with live DoraHacks source adapter (GitHub adapter retired)
 - Soroban contract: immutable timestamp + first-analyzer badge per bounty
 
 ## Security
